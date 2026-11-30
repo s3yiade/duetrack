@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+
+<!-- Public directory of assignments (Read). Edit/Delete only appear on your own rows. -->
+<section class="container py-5">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h1 class="h2 mb-1"><%= view === 'mine' ? 'My Assignments' : 'All Assignments' %></h1>
+      <p class="text-secondary mb-0">Sorted by due date, soonest first.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <% if (user) { %>
+        <%# All / Mine toggle %>
+        <div class="btn-group" role="group" aria-label="Which assignments to show">
+          <a href="/assignments" class="btn btn-outline-dark <%= view === 'all' ? 'active' : '' %>">All</a>
+          <a href="/assignments?view=mine" class="btn btn-outline-dark <%= view === 'mine' ? 'active' : '' %>">Mine</a>
+        </div>
+        <a href="/assignments/add" class="btn btn-brand"><i class="fa-solid fa-plus me-1"></i>Add Assignment</a>
+      <% } else { %>
+        <a href="/login" class="btn btn-brand"><i class="fa-solid fa-right-to-bracket me-1"></i>Sign in to add yours</a>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (assignments.length === 0) { %>
+    <div class="dt-empty text-center p-5">
+      <i class="fa-regular fa-calendar fa-2x mb-3 dt-icon"></i>
+      <p class="mb-3"><%= view === 'mine' ? 'You haven\'t added any assignments yet.' : 'No assignments have been added yet.' %></p>
+      <a href="<%= user ? '/assignments/add' : '/login' %>" class="btn btn-brand"><i class="fa-solid fa-plus me-1"></i>Add the first one</a>
+    </div>
+  <% } else { %>
+    <div class="table-responsive dt-table-wrap">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Due</th>
+            <th scope="col">Assignment</th>
+            <th scope="col">Course</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Status</th>
+            <th scope="col">Student</th>
+            <th scope="col" class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% assignments.forEach(function (a) { %>
+            <tr>
+              <td class="text-nowrap">
+                <div class="fw-semibold"><%= a.due %></div>
+                <span class="badge text-bg-<%= a.urgency.css %>"><%= a.urgency.label %></span>
+              </td>
+              <td>
+                <div class="fw-semibold"><%= a.title %></div>
+                <% if (a.notes) { %><div class="small text-secondary dt-notes"><%= a.notes %></div><% } %>
+              </td>
+              <td><span class="badge dt-course"><%= a.course %></span></td>
+              <td><span class="dt-priority dt-priority-<%= a.priority.toLowerCase() %>"><%= a.priority %></span></td>
+              <td class="text-nowrap"><%= a.status %></td>
+              <td class="small"><%= a.ownerName %></td>
+              <td class="text-end text-nowrap">
+                <% if (a.isMine) { %>
+                  <a href="/assignments/edit/<%= a.id %>" class="btn btn-sm btn-outline-dark" aria-label="Edit <%= a.title %>"><i class="fa-solid fa-pen"></i> Edit</a>
+                  <a href="/assignments/delete/<%= a.id %>" class="btn btn-sm btn-outline-danger" aria-label="Delete <%= a.title %>"><i class="fa-solid fa-trash"></i> Delete</a>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

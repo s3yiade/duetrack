@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<!-- Sign-in page: one button per configured provider (see config/passport.js) -->
+<section class="container py-5" style="max-width: 480px;">
+  <div class="card dt-card text-center">
+    <div class="card-body p-4 p-md-5">
+      <img src="/images/logo.svg" alt="" width="64" height="64" class="mb-3">
+      <h1 class="h3 mb-2">Sign in to DueTrack</h1>
+      <p class="text-secondary mb-4">Use an account you already have. We never see your password.</p>
+      <div class="d-grid gap-2">
+        <% if (enabled.github) { %>
+          <a href="/auth/github" class="btn btn-dark btn-lg"><i class="fa-brands fa-github me-2"></i>Continue with GitHub</a>
+        <% } %>
+        <% if (enabled.google) { %>
+          <a href="/auth/google" class="btn btn-outline-dark btn-lg"><i class="fa-brands fa-google me-2"></i>Continue with Google</a>
+        <% } %>
+        <% if (!enabled.github && !enabled.google) { %>
+          <div class="alert alert-warning mb-0">Sign-in isn't configured yet. Add GitHub or Google OAuth keys to the server's environment variables.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

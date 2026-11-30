@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<!-- Splash page: what DueTrack is, and two ways in -->
+<section class="dt-hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-5 py-lg-4">
+      <div class="col-lg-7">
+        <span class="dt-eyebrow">For students with too many tabs open</span>
+        <h1 class="display-4 fw-bold mt-2 mb-3">Every deadline.<br>One list.</h1>
+        <p class="lead mb-4">DueTrack keeps all your assignments in one place, sorted by due date, with the overdue and due-soon ones flagged so nothing sneaks up on you.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <% if (user) { %>
+            <a href="/assignments/add" class="btn btn-accent btn-lg"><i class="fa-solid fa-plus me-2"></i>Add an assignment</a>
+            <a href="/assignments?view=mine" class="btn btn-outline-light btn-lg">My assignments</a>
+          <% } else { %>
+            <a href="/login" class="btn btn-accent btn-lg"><i class="fa-solid fa-right-to-bracket me-2"></i>Sign in to start</a>
+            <a href="/assignments" class="btn btn-outline-light btn-lg">Browse assignments</a>
+          <% } %>
+        </div>
+        <p class="small mt-3 mb-0 dt-muted-light"><%= total %> assignment<%= total === 1 ? '' : 's' %> tracked so far</p>
+      </div>
+      <div class="col-lg-5 text-center">
+        <img src="/images/logo.svg" alt="DueTrack logo" width="220" height="220" class="dt-hero-logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Three feature cards -->
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card dt-card h-100">
+        <div class="card-body">
+          <i class="fa-solid fa-calendar-check fa-2x dt-icon mb-3"></i>
+          <h2 class="h5">Sorted by deadline</h2>
+          <p class="mb-0 text-secondary">The next thing due is always at the top, with the exact date and time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card dt-card h-100">
+        <div class="card-body">
+          <i class="fa-solid fa-triangle-exclamation fa-2x dt-icon mb-3"></i>
+          <h2 class="h5">Overdue and due-soon flags</h2>
+          <p class="mb-0 text-secondary">Anything due within three days turns amber; anything late turns red.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card dt-card h-100">
+        <div class="card-body">
+          <i class="fa-solid fa-user-shield fa-2x dt-icon mb-3"></i>
+          <h2 class="h5">Sign in with GitHub or Google</h2>
+          <p class="mb-0 text-secondary">No new password to remember. Only you can edit or delete your assignments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

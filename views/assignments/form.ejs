@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<!-- One form for both Create (mode "add") and Update (mode "edit") -->
+<section class="container py-5" style="max-width: 760px;">
+  <h1 class="h2 mb-1"><%= title %></h1>
+  <p class="text-secondary mb-4">Due dates are in Toronto time.</p>
+
+  <%# Validation messages from the controller %>
+  <% if (errors.length > 0) { %>
+    <div class="alert alert-danger">
+      <strong>Please fix the following:</strong>
+      <ul class="mb-0"><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul>
+    </div>
+  <% } %>
+
+  <form action="<%= mode === 'edit' ? '/assignments/edit/' + id : '/assignments/add' %>" method="POST" class="card dt-card">
+    <div class="card-body p-4">
+      <div class="row g-3">
+        <div class="col-12">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" class="form-control" id="title" name="title" maxlength="120" required
+                 placeholder="Assignment 3: CRUD app" value="<%= form.title || '' %>">
+        </div>
+        <div class="col-sm-5">
+          <label for="course" class="form-label">Course code</label>
+          <input type="text" class="form-control" id="course" name="course" maxlength="20" required
+                 placeholder="INFR3120" value="<%= form.course || '' %>">
+        </div>
+        <div class="col-sm-7">
+          <label for="dueDate" class="form-label">Due date and time</label>
+          <input type="datetime-local" class="form-control" id="dueDate" name="dueDate" required value="<%= form.dueDate || '' %>">
+        </div>
+        <div class="col-sm-6">
+          <label for="priority" class="form-label">Priority</label>
+          <select class="form-select" id="priority" name="priority">
+            <% PRIORITIES.forEach(function (p) { %>
+              <option value="<%= p %>" <%= form.priority === p ? 'selected' : '' %>><%= p %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-sm-6">
+          <label for="status" class="form-label">Status</label>
+          <select class="form-select" id="status" name="status">
+            <% STATUSES.forEach(function (s) { %>
+              <option value="<%= s %>" <%= form.status === s ? 'selected' : '' %>><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-12">
+          <label for="notes" class="form-label">Notes <span class="text-secondary">(optional)</span></label>
+          <textarea class="form-control" id="notes" name="notes" rows="3" maxlength="1000"
+                    placeholder="Submission link, group members, rubric reminders..."><%= form.notes || '' %></textarea>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-brand">
+            <i class="fa-solid fa-check me-1"></i><%= mode === 'edit' ? 'Save Changes' : 'Add Assignment' %>
+          </button>
+          <a href="/assignments?view=mine" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

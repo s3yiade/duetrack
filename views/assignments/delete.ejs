@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<!-- Delete confirmation message: nothing is deleted until the student presses the red button -->
+<section class="container py-5" style="max-width: 640px;">
+  <div class="card dt-card border-danger">
+    <div class="card-body p-4">
+      <h1 class="h4 text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>Delete this assignment?</h1>
+      <p class="mb-3">This permanently removes it from DueTrack. You can't undo this.</p>
+      <dl class="row mb-4">
+        <dt class="col-sm-3">Title</dt><dd class="col-sm-9"><%= assignment.title %></dd>
+        <dt class="col-sm-3">Course</dt><dd class="col-sm-9"><%= assignment.course %></dd>
+        <dt class="col-sm-3">Due</dt><dd class="col-sm-9"><%= assignment.due %></dd>
+      </dl>
+      <form action="/assignments/delete/<%= assignment.id %>" method="POST" class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash me-1"></i>Yes, delete it</button>
+        <a href="/assignments?view=mine" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

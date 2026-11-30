@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+
+<!-- Error page: message/status come from the error handler in app.js -->
+<section class="container py-5 text-center">
+  <h1 class="display-6"><i class="fa-solid fa-circle-exclamation text-danger me-2"></i><%= message %></h1>
+  <% if (error.status) { %><p class="text-secondary">Error <%= error.status %></p><% } %>
+  <% if (error.stack) { %><pre class="text-start small bg-light p-3 rounded"><%= error.stack %></pre><% } %>
+  <a href="/" class="btn btn-brand mt-3"><i class="fa-solid fa-house me-1"></i>Back to Home</a>
+</section>
+
+<%- include('partials/footer') %>
